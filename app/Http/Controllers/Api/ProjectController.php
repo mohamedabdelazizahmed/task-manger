@@ -37,33 +37,21 @@ class ProjectController extends Controller
 
     public function show(Request $request, int $id): JsonResponse
     {
-        try {
-            $project = $this->service->getProject($id, $request->user());
-            return $this->success(new ProjectResource($project));
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return $this->error('Project not found', 404);
-        }
+        $project = $this->service->getProject($id, $request->user());
+        return $this->success(new ProjectResource($project));
     }
 
     public function update(UpdateProjectRequest $request, int $id): JsonResponse
     {
-        try {
-            $project = $this->service->getProject($id, $request->user());
-            $project = $this->service->updateProject($project, $request->validated());
-            return $this->success(new ProjectResource($project), 'Project updated successfully');
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return $this->error('Project not found', 404);
-        }
+        $project = $this->service->getProject($id, $request->user());
+        $project = $this->service->updateProject($project, $request->validated());
+        return $this->success(new ProjectResource($project), 'Project updated successfully');
     }
 
     public function destroy(Request $request, int $id): JsonResponse
     {
-        try {
-            $project = $this->service->getProject($id, $request->user());
-            $this->service->deleteProject($project);
-            return $this->success(null, 'Project deleted successfully');
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return $this->error('Project not found', 404);
-        }
+        $project = $this->service->getProject($id, $request->user());
+        $this->service->deleteProject($project);
+        return $this->success(null, 'Project deleted successfully');
     }
 }
