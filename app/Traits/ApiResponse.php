@@ -2,17 +2,19 @@
 
 namespace App\Traits;
 
+use Illuminate\Http\JsonResponse;
+
 trait ApiResponse
 {
     /**
      * Return a success JSON response.
      *
-     * @param  mixed  $data
-     * @param  string  $message
-     * @param  int  $code
-     * @return \Illuminate\Http\JsonResponse
+     * @param mixed $data
+     * @param string $message
+     * @param int $code
+     * @return JsonResponse
      */
-    protected function success($data = null, string $message = 'Success', int $code = 200)
+    protected function success($data = null, $message = 'Success', $code = 200): JsonResponse
     {
         return response()->json([
             'status' => 'success',
@@ -24,19 +26,19 @@ trait ApiResponse
     /**
      * Return an error JSON response.
      *
-     * @param  string  $message
-     * @param  int  $code
-     * @param  mixed  $errors
-     * @return \Illuminate\Http\JsonResponse
+     * @param string $message
+     * @param int $code
+     * @param mixed $errors
+     * @return JsonResponse
      */
-    protected function error(string $message = 'Error', int $code = 400, $errors = null)
+    protected function error($message = 'Error', $code = 400, $errors = null): JsonResponse
     {
         $response = [
             'status' => 'error',
             'message' => $message,
         ];
 
-        if (! is_null($errors)) {
+        if ($errors) {
             $response['errors'] = $errors;
         }
 
