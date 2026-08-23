@@ -107,4 +107,15 @@ class TaskApiTest extends TestCase
         $this->getJson("/api/projects/{$project->id}/tasks/{$task->id}")
              ->assertStatus(404);
     }
+
+    public function test_cannot_access_task_through_wrong_project()
+    {
+        $projectA = Project::factory()->create(['user_id' => $this->user->id]);
+        $projectB = Project::factory()->create(['user_id' => $this->user->id]);
+        $taskA = Task::factory()->create(['project_id' => $projectA->id]);
+
+        $response = $this->getJson("/api/projects/{$projectB->id}/tasks/{$taskA->id}");
+
+        $response->assertStatus(404);
+    }
 }
