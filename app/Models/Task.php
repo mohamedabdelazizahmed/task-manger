@@ -13,6 +13,7 @@ class Task extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'project_id',
         'title',
         'description',
         'priority',
