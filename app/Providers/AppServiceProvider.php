@@ -15,6 +15,10 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\Interfaces\ProjectRepositoryInterface::class,
             \App\Repositories\ProjectRepository::class
         );
+        $this->app->bind(
+            \App\Repositories\Interfaces\TaskRepositoryInterface::class,
+            \App\Repositories\TaskRepository::class
+        );
     }
 
     /**
