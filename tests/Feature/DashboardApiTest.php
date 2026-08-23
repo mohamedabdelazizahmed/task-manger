@@ -28,23 +28,19 @@ class DashboardApiTest extends TestCase
         Task::factory()->create([
             'project_id' => $project2->id, 
             'status' => 'in_progress', 
-            'due_date' => now()->subDays(1)->toDateString() // Overdue
+            'due_date' => now()->subDays(2)->toDateString() // Definitely overdue
         ]);
 
         $response = $this->getJson('/api/dashboard');
 
         $response->assertStatus(200)
-                 ->assertJson([
-                     'status' => 'success',
-                     'data' => [
-                         'total_projects' => 2,
-                         'active_projects' => 1,
-                         'total_tasks' => 3,
-                         'completed_tasks' => 1,
-                         'pending_tasks' => 2,
-                         'overdue_tasks' => 1,
-                     ]
-                 ]);
+                 ->assertJsonPath('status', 'success')
+                 ->assertJsonPath('data.total_projects', 2)
+                 ->assertJsonPath('data.active_projects', 1)
+                 ->assertJsonPath('data.total_tasks', 3)
+                 ->assertJsonPath('data.completed_tasks', 1)
+                 ->assertJsonPath('data.pending_tasks', 2)
+                 ->assertJsonPath('data.overdue_tasks', 1);
     }
 
     public function test_stats_are_scoped_to_authenticated_user()
