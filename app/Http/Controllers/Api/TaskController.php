@@ -40,7 +40,38 @@ class TaskController extends Controller
             new OA\Parameter(name: "search", in: "query", required: false, schema: new OA\Schema(type: "string"))
         ],
         responses: [
-            new OA\Response(response: 200, description: "List of tasks", content: new OA\JsonContent(type: "array", items: new OA\Items(ref: "#/components/schemas/TaskResource")))
+            new OA\Response(
+                response: 200,
+                description: "List of tasks",
+                content: new OA\JsonContent(
+                    example: [
+                        "data" => [
+                            [
+                                "id" => 1,
+                                "title" => "Design database schema",
+                                "description" => "Create normalized database schema for e-commerce",
+                                "priority" => "high",
+                                "status" => "in_progress",
+                                "due_date" => "2026-09-15",
+                                "is_overdue" => false,
+                                "created_at" => "2026-08-23T10:30:00Z",
+                                "updated_at" => "2026-08-23T10:30:00Z"
+                            ],
+                            [
+                                "id" => 2,
+                                "title" => "Implement authentication",
+                                "description" => "Add user registration and login",
+                                "priority" => "high",
+                                "status" => "todo",
+                                "due_date" => "2026-09-20",
+                                "is_overdue" => false,
+                                "created_at" => "2026-08-23T10:30:00Z",
+                                "updated_at" => "2026-08-23T10:30:00Z"
+                            ]
+                        ]
+                    ]
+                )
+            )
         ]
     )]
     public function index(Request $request, int $projectId): AnonymousResourceCollection
@@ -65,16 +96,34 @@ class TaskController extends Controller
             content: new OA\JsonContent(
                 required: ["title"],
                 properties: [
-                    new OA\Property(property: "title", type: "string"),
-                    new OA\Property(property: "description", type: "string"),
-                    new OA\Property(property: "priority", type: "string", enum: ["low", "medium", "high"]),
-                    new OA\Property(property: "status", type: "string", enum: ["todo", "in_progress", "done"]),
-                    new OA\Property(property: "due_date", type: "string", format: "date")
+                    new OA\Property(property: "title", type: "string", example: "Write API documentation"),
+                    new OA\Property(property: "description", type: "string", example: "Document all REST endpoints"),
+                    new OA\Property(property: "priority", type: "string", enum: ["low", "medium", "high"], example: "medium"),
+                    new OA\Property(property: "status", type: "string", enum: ["todo", "in_progress", "done"], example: "todo"),
+                    new OA\Property(property: "due_date", type: "string", format: "date", example: "2026-09-10")
                 ]
             )
         ),
         responses: [
-            new OA\Response(response: 201, description: "Created", content: new OA\JsonContent(ref: "#/components/schemas/TaskResource")),
+            new OA\Response(
+                response: 201,
+                description: "Created",
+                content: new OA\JsonContent(
+                    example: [
+                        "data" => [
+                            "id" => 5,
+                            "title" => "Write API documentation",
+                            "description" => "Document all REST endpoints",
+                            "priority" => "medium",
+                            "status" => "todo",
+                            "due_date" => "2026-09-10",
+                            "is_overdue" => false,
+                            "created_at" => "2026-08-24T14:22:00Z",
+                            "updated_at" => "2026-08-24T14:22:00Z"
+                        ]
+                    ]
+                )
+            ),
             new OA\Response(response: 422, description: "Validation failed", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
         ]
     )]
@@ -86,7 +135,7 @@ class TaskController extends Controller
         return $this->success(new TaskResource($task), 'Task created successfully', 201);
     }
 
-    #[OA\Get(
+        #[OA\Get(
         path: "/api/projects/{project}/tasks/{task}",
         summary: "Get task",
         tags: ["Tasks"],
@@ -96,7 +145,25 @@ class TaskController extends Controller
             new OA\Parameter(name: "task", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         responses: [
-            new OA\Response(response: 200, description: "Success", content: new OA\JsonContent(ref: "#/components/schemas/TaskResource")),
+            new OA\Response(
+                response: 200,
+                description: "Success",
+                content: new OA\JsonContent(
+                    example: [
+                        "data" => [
+                            "id" => 1,
+                            "title" => "Design database schema",
+                            "description" => "Create normalized database schema for e-commerce",
+                            "priority" => "high",
+                            "status" => "in_progress",
+                            "due_date" => "2026-09-15",
+                            "is_overdue" => false,
+                            "created_at" => "2026-08-23T10:30:00Z",
+                            "updated_at" => "2026-08-23T10:30:00Z"
+                        ]
+                    ]
+                )
+            ),
             new OA\Response(response: 404, description: "Not found", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
         ]
     )]
@@ -120,16 +187,34 @@ class TaskController extends Controller
         requestBody: new OA\RequestBody(
             content: new OA\JsonContent(
                 properties: [
-                    new OA\Property(property: "title", type: "string"),
-                    new OA\Property(property: "description", type: "string"),
-                    new OA\Property(property: "priority", type: "string", enum: ["low", "medium", "high"]),
-                    new OA\Property(property: "status", type: "string", enum: ["todo", "in_progress", "done"]),
-                    new OA\Property(property: "due_date", type: "string", format: "date")
+                    new OA\Property(property: "title", type: "string", example: "Write API documentation"),
+                    new OA\Property(property: "description", type: "string", example: "Document all REST endpoints"),
+                    new OA\Property(property: "priority", type: "string", enum: ["low", "medium", "high"], example: "medium"),
+                    new OA\Property(property: "status", type: "string", enum: ["todo", "in_progress", "done"], example: "todo"),
+                    new OA\Property(property: "due_date", type: "string", format: "date", example: "2026-09-10")
                 ]
             )
         ),
         responses: [
-            new OA\Response(response: 200, description: "Updated", content: new OA\JsonContent(ref: "#/components/schemas/TaskResource")),
+            new OA\Response(
+                response: 200,
+                description: "Updated",
+                content: new OA\JsonContent(
+                    example: [
+                        "data" => [
+                            "id" => 5,
+                            "title" => "Write API documentation",
+                            "description" => "Document all REST endpoints",
+                            "priority" => "medium",
+                            "status" => "todo",
+                            "due_date" => "2026-09-10",
+                            "is_overdue" => false,
+                            "created_at" => "2026-08-24T14:22:00Z",
+                            "updated_at" => "2026-08-24T14:22:00Z"
+                        ]
+                    ]
+                )
+            ),
             new OA\Response(response: 404, description: "Not found", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
         ]
     )]
@@ -152,7 +237,17 @@ class TaskController extends Controller
             new OA\Parameter(name: "task", in: "path", required: true, schema: new OA\Schema(type: "integer"))
         ],
         responses: [
-            new OA\Response(response: 200, description: "Deleted"),
+            new OA\Response(
+                response: 200,
+                description: "Deleted",
+                content: new OA\JsonContent(
+                    example: [
+                        "status" => "success",
+                        "message" => "Task deleted successfully",
+                        "data" => null
+                    ]
+                )
+            ),
             new OA\Response(response: 404, description: "Not found", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
         ]
     )]
