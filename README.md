@@ -2,6 +2,9 @@
 
 A comprehensive RESTful API for managing projects and tasks, built with Laravel 11, Sanctum authentication, and Docker/Sail.
 
+## API Documentation
+![Swagger UI](public/assets/swagger-ui.png)
+
 ## Features
 
 - **User Authentication**: Secure registration, login, logout via Laravel Sanctum (bearer token)

@@ -26,5 +26,4 @@ use OpenApi\Attributes as OA;
 )]
 class SchemaController extends \App\Http\Controllers\Controller
 {
-    // Just for holding component annotations
 }

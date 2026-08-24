@@ -153,6 +153,289 @@
                 ]
             }
         },
+        "/api/projects": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "List all projects",
+                "operationId": "fbc21feeb3df8a2cb519efb6480ae7d9",
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter by status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "active",
+                                "completed",
+                                "archived"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number",
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of projects",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "status": "success",
+                                    "message": "Success",
+                                    "data": [
+                                        {
+                                            "id": 1,
+                                            "name": "E-Commerce Platform",
+                                            "description": "Build a full-featured e-commerce platform",
+                                            "status": "active",
+                                            "created_at": "2026-08-23T10:30:00Z",
+                                            "updated_at": "2026-08-23T10:30:00Z"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Mobile App",
+                                            "description": "iOS and Android mobile application",
+                                            "status": "in_progress",
+                                            "created_at": "2026-08-23T10:30:00Z",
+                                            "updated_at": "2026-08-23T10:30:00Z"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "Create a new project",
+                "operationId": "a9d5bd5914cf75eaebafcf8b9e320dcf",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Website Redesign"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Redesign the company website with modern UI"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "active",
+                                        "enum": [
+                                            "active",
+                                            "completed",
+                                            "archived"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Project created",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "status": "success",
+                                    "message": "Project created successfully",
+                                    "data": {
+                                        "id": 3,
+                                        "name": "Website Redesign",
+                                        "description": "Redesign the company website with modern UI",
+                                        "status": "active",
+                                        "created_at": "2026-08-24T14:22:00Z",
+                                        "updated_at": "2026-08-24T14:22:00Z"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/projects/{id}": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "Get a specific project",
+                "operationId": "865085b82af27d647cf1f2a772aa7927",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Project details",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "status": "success",
+                                    "message": "Success",
+                                    "data": {
+                                        "id": 1,
+                                        "name": "E-Commerce Platform",
+                                        "description": "Build a full-featured e-commerce platform",
+                                        "status": "active",
+                                        "created_at": "2026-08-23T10:30:00Z",
+                                        "updated_at": "2026-08-23T10:30:00Z"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Project not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "Update a project",
+                "operationId": "fe600b7ffce78456bce67c51b9eca51d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "E-Commerce Platform V2"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Updated description"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "active",
+                                            "completed",
+                                            "archived"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Project updated"
+                    },
+                    "404": {
+                        "description": "Project not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Projects"
+                ],
+                "summary": "Delete a project",
+                "operationId": "d81ac2b0b51fa7143c69f1a5f4c27eb0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Project deleted",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "status": "success",
+                                    "message": "Project deleted successfully",
+                                    "data": null
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Project not found"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
         "/api/projects/{project}/tasks": {
             "get": {
                 "tags": [
@@ -209,11 +492,32 @@
                         "description": "List of tasks",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "type": "array",
-                                    "items": {
-                                        "$ref": "#/components/schemas/TaskResource"
-                                    }
+                                "schema": {},
+                                "example": {
+                                    "data": [
+                                        {
+                                            "id": 1,
+                                            "title": "Design database schema",
+                                            "description": "Create normalized database schema for e-commerce",
+                                            "priority": "high",
+                                            "status": "in_progress",
+                                            "due_date": "2026-09-15",
+                                            "is_overdue": false,
+                                            "created_at": "2026-08-23T10:30:00Z",
+                                            "updated_at": "2026-08-23T10:30:00Z"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "title": "Implement authentication",
+                                            "description": "Add user registration and login",
+                                            "priority": "high",
+                                            "status": "todo",
+                                            "due_date": "2026-09-20",
+                                            "is_overdue": false,
+                                            "created_at": "2026-08-23T10:30:00Z",
+                                            "updated_at": "2026-08-23T10:30:00Z"
+                                        }
+                                    ]
                                 }
                             }
                         }
@@ -251,13 +555,16 @@
                                 ],
                                 "properties": {
                                     "title": {
-                                        "type": "string"
+                                        "type": "string",
+                                        "example": "Write API documentation"
                                     },
                                     "description": {
-                                        "type": "string"
+                                        "type": "string",
+                                        "example": "Document all REST endpoints"
                                     },
                                     "priority": {
                                         "type": "string",
+                                        "example": "medium",
                                         "enum": [
                                             "low",
                                             "medium",
@@ -266,6 +573,7 @@
                                     },
                                     "status": {
                                         "type": "string",
+                                        "example": "todo",
                                         "enum": [
                                             "todo",
                                             "in_progress",
@@ -274,7 +582,8 @@
                                     },
                                     "due_date": {
                                         "type": "string",
-                                        "format": "date"
+                                        "format": "date",
+                                        "example": "2026-09-10"
                                     }
                                 },
                                 "type": "object"
@@ -287,8 +596,19 @@
                         "description": "Created",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/TaskResource"
+                                "schema": {},
+                                "example": {
+                                    "data": {
+                                        "id": 5,
+                                        "title": "Write API documentation",
+                                        "description": "Document all REST endpoints",
+                                        "priority": "medium",
+                                        "status": "todo",
+                                        "due_date": "2026-09-10",
+                                        "is_overdue": false,
+                                        "created_at": "2026-08-24T14:22:00Z",
+                                        "updated_at": "2026-08-24T14:22:00Z"
+                                    }
                                 }
                             }
                         }
@@ -341,8 +661,19 @@
                         "description": "Success",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/TaskResource"
+                                "schema": {},
+                                "example": {
+                                    "data": {
+                                        "id": 1,
+                                        "title": "Design database schema",
+                                        "description": "Create normalized database schema for e-commerce",
+                                        "priority": "high",
+                                        "status": "in_progress",
+                                        "due_date": "2026-09-15",
+                                        "is_overdue": false,
+                                        "created_at": "2026-08-23T10:30:00Z",
+                                        "updated_at": "2026-08-23T10:30:00Z"
+                                    }
                                 }
                             }
                         }
@@ -394,13 +725,16 @@
                             "schema": {
                                 "properties": {
                                     "title": {
-                                        "type": "string"
+                                        "type": "string",
+                                        "example": "Write API documentation"
                                     },
                                     "description": {
-                                        "type": "string"
+                                        "type": "string",
+                                        "example": "Document all REST endpoints"
                                     },
                                     "priority": {
                                         "type": "string",
+                                        "example": "medium",
                                         "enum": [
                                             "low",
                                             "medium",
@@ -409,6 +743,7 @@
                                     },
                                     "status": {
                                         "type": "string",
+                                        "example": "todo",
                                         "enum": [
                                             "todo",
                                             "in_progress",
@@ -417,7 +752,8 @@
                                     },
                                     "due_date": {
                                         "type": "string",
-                                        "format": "date"
+                                        "format": "date",
+                                        "example": "2026-09-10"
                                     }
                                 },
                                 "type": "object"
@@ -430,8 +766,19 @@
                         "description": "Updated",
                         "content": {
                             "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/TaskResource"
+                                "schema": {},
+                                "example": {
+                                    "data": {
+                                        "id": 5,
+                                        "title": "Write API documentation",
+                                        "description": "Document all REST endpoints",
+                                        "priority": "medium",
+                                        "status": "todo",
+                                        "due_date": "2026-09-10",
+                                        "is_overdue": false,
+                                        "created_at": "2026-08-24T14:22:00Z",
+                                        "updated_at": "2026-08-24T14:22:00Z"
+                                    }
                                 }
                             }
                         }
@@ -479,7 +826,17 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Deleted"
+                        "description": "Deleted",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "example": {
+                                    "status": "success",
+                                    "message": "Task deleted successfully",
+                                    "data": null
+                                }
+                            }
+                        }
                     },
                     "404": {
                         "description": "Not found",
@@ -634,6 +991,10 @@
         {
             "name": "Auth",
             "description": "Auth"
+        },
+        {
+            "name": "Projects",
+            "description": "Projects"
         },
         {
             "name": "Tasks",
