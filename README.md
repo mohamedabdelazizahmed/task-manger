@@ -1,81 +1,118 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Task Management System API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive RESTful API for managing projects and tasks, built with Laravel 11, Sanctum authentication, and Docker/Sail.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **User Authentication**: Secure registration, login, logout via Laravel Sanctum (bearer token)
+- **Project Management**: Create, read, update, delete projects with multiple statuses (active, completed, archived)
+- **Task Management**: Nested tasks under projects with filtering by status, priority, and full-text search by title
+- **Dashboard**: Real-time aggregated statistics (total projects, active projects, tasks, completed tasks, pending tasks, overdue tasks)
+- **API Documentation**: Interactive Swagger/OpenAPI docs at `/api/documentation`
+- **Error Handling**: Centralized, consistent JSON error responses with proper HTTP status codes
+- **Database Inspection**: phpMyAdmin for direct database access during development
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Framework**: Laravel 11
+- **Authentication**: Laravel Sanctum (API tokens)
+- **Database**: MySQL 8.0
+- **Cache/Queue**: Redis
+- **Containerization**: Docker & Laravel Sail
+- **API Documentation**: L5-Swagger (OpenAPI 3.0)
+- **Testing**: Laravel PHPUnit (Feature tests)
+- **Architecture**: Repository Pattern + Service Layer
 
-## Learning Laravel
+## Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Docker and Docker Compose (latest versions)
+- Git
+- ~2GB free disk space for images
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Step 1: Clone the Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/mohamedabdelazizahmed/task-manger.git
+cd task-manger
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Step 2: Copy Environment File
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Step 3: Start Containers
 
-## Code of Conduct
+```bash
+./vendor/bin/sail up -d
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+This starts all services: Laravel app, MySQL, Redis, phpMyAdmin. Wait ~10 seconds for MySQL to be ready.
 
-## Security Vulnerabilities
+### Step 4: Run Migrations & Seed Database
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+./vendor/bin/sail artisan migrate --seed
+```
+
+This creates all tables and seeds the database with sample data, including the default test user (`test@example.com` / `password`).
+
+### Step 5: Verify Installation (Optional)
+
+```bash
+./vendor/bin/sail artisan test
+```
+
+All 19+ tests should pass, confirming the installation is correct.
+
+---
+
+## Accessing the Application
+
+### API Base URL
+The API base URL is `http://localhost`.
+
+### API Documentation
+Swagger UI: `http://localhost/api/documentation`
+
+### Database Inspection
+phpMyAdmin: `http://localhost:8081`
+Use the following credentials:
+- **Server**: `mysql`
+- **Username**: `sail`
+- **Password**: `password`
+
+---
+
+## Testing
+
+Run the full test suite:
+```bash
+./vendor/bin/sail artisan test
+```
+Currently 19+ tests covering auth, projects, tasks, dashboard, and error handling.
+
+## Development Notes
+
+- **Repository Pattern**: Clean data access layer.
+- **Service Layer**: Business logic orchestration.
+- **API Exception Handling**: Consistent error responses.
+- **Soft Deletes**: Implemented on projects and tasks.
+
+## Bonus Features Implemented
+
+- [x] Repository Pattern
+- [x] Service Layer
+- [x] API Documentation (Swagger/OpenAPI)
+- [x] Feature Tests
+- [x] Docker (Laravel Sail)
+- [x] phpMyAdmin
+- [x] Postman Collection (`postman_collection.json`)
+- [ ] Queue Job (overdue notifications)
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-## Docker / Sail Setup
-
-This project uses [Laravel Sail](https://laravel.com/docs/11/sail), a light-weight command-line interface for interacting with Laravel's default Docker development environment. Docker and Docker Compose are required.
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <your-repo-url> task-manager
-   cd task-manager
-   ```
-
-2. Copy the example environment file:
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Start Sail and run migrations:
-   ```bash
-   ./vendor/bin/sail up -d
-   ./vendor/bin/sail artisan migrate --seed
-   ```
+MIT
