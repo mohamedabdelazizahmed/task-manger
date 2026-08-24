@@ -1,0 +1,164 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tests/E2E/SwaggerApiTest.spec.js >> Swagger API Documentation E2E Tests >> should return 404 for non-existent project
+- Location: tests/E2E/SwaggerApiTest.spec.js:180:3
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: locator.click: Test timeout of 30000ms exceeded.
+Call log:
+  - waiting for locator('button:has-text("Authorize")')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]: "{\"status\":\"error\",\"message\":\"Something went wrong\",\"errors\":null}"
+```
+
+# Test source
+
+```ts
+  84  |     console.log('✓ Projects list retrieved successfully');
+  85  |   });
+  86  | 
+  87  |   test('should get dashboard stats via GET /api/dashboard', async ({ page }) => {
+  88  |     await page.goto(SWAGGER_URL);
+  89  |     
+  90  |     // Authorize first (same as above)
+  91  |     await page.locator('button:has-text("Authorize")').click();
+  92  |     await page.locator('[placeholder*="Bearer token"]').fill(authToken);
+  93  |     await page.locator('button:has-text("Authorize")').click();
+  94  |     await page.locator('button:has-text("Close")').click();
+  95  |     
+  96  |     // Find and expand GET /api/dashboard
+  97  |     await page.locator('text=GET /api/dashboard').click();
+  98  |     await page.locator('text=Try it out').first().click();
+  99  |     
+  100 |     // Execute
+  101 |     await page.locator('button:has-text("Execute")').click();
+  102 |     
+  103 |     await page.waitForTimeout(1000);
+  104 |     
+  105 |     // Verify 200 response with stats
+  106 |     const responseStatus = page.locator('text=/^200$/').first();
+  107 |     await expect(responseStatus).toBeVisible();
+  108 |     
+  109 |     const responseBody = page.locator('.responses-inner pre').first();
+  110 |     const responseText = await responseBody.textContent();
+  111 |     
+  112 |     expect(responseText).toContain('total_projects');
+  113 |     expect(responseText).toContain('total_tasks');
+  114 |     expect(responseText).toContain('completed_tasks');
+  115 |     expect(responseText).toContain('overdue_tasks');
+  116 |     console.log('✓ Dashboard stats retrieved successfully');
+  117 |   });
+  118 | 
+  119 |   test('should create a project via POST /api/projects', async ({ page }) => {
+  120 |     await page.goto(SWAGGER_URL);
+  121 |     
+  122 |     // Authorize
+  123 |     await page.locator('button:has-text("Authorize")').click();
+  124 |     await page.locator('[placeholder*="Bearer token"]').fill(authToken);
+  125 |     await page.locator('button:has-text("Authorize")').click();
+  126 |     await page.locator('button:has-text("Close")').click();
+  127 |     
+  128 |     // Find and expand POST /api/projects
+  129 |     await page.locator('text=POST /api/projects').click();
+  130 |     await page.locator('text=Try it out').first().click();
+  131 |     
+  132 |     // Fill in request body
+  133 |     const requestBody = {
+  134 |       name: 'Test Project via Swagger',
+  135 |       description: 'Created via Playwright E2E test',
+  136 |       status: 'active'
+  137 |     };
+  138 |     
+  139 |     await page.locator('textarea').first().fill(JSON.stringify(requestBody));
+  140 |     
+  141 |     // Execute
+  142 |     await page.locator('button:has-text("Execute")').click();
+  143 |     
+  144 |     await page.waitForTimeout(1000);
+  145 |     
+  146 |     // Verify 201 Created
+  147 |     const responseStatus = page.locator('text=/^201$/');
+  148 |     await expect(responseStatus).toBeVisible();
+  149 |     
+  150 |     const responseBody = page.locator('.responses-inner pre').first();
+  151 |     const responseText = await responseBody.textContent();
+  152 |     
+  153 |     expect(responseText).toContain('Test Project via Swagger');
+  154 |     console.log('✓ Project created successfully');
+  155 |   });
+  156 | 
+  157 |   test('should return 401 without authentication', async ({ page }) => {
+  158 |     await page.goto(SWAGGER_URL);
+  159 |     
+  160 |     // Don't authorize, just try to hit a protected endpoint
+  161 |     await page.locator('text=GET /api/projects').click();
+  162 |     await page.locator('text=Try it out').first().click();
+  163 |     
+  164 |     // Execute without token
+  165 |     await page.locator('button:has-text("Execute")').click();
+  166 |     
+  167 |     await page.waitForTimeout(1000);
+  168 |     
+  169 |     // Verify 401 Unauthorized
+  170 |     const responseStatus = page.locator('text=/^401$/');
+  171 |     await expect(responseStatus).toBeVisible();
+  172 |     
+  173 |     const responseBody = page.locator('.responses-inner pre').first();
+  174 |     const responseText = await responseBody.textContent();
+  175 |     
+  176 |     expect(responseText).toContain('Unauthenticated');
+  177 |     console.log('✓ Unauthenticated requests correctly return 401');
+  178 |   });
+  179 | 
+  180 |   test('should return 404 for non-existent project', async ({ page }) => {
+  181 |     await page.goto(SWAGGER_URL);
+  182 |     
+  183 |     // Authorize
+> 184 |     await page.locator('button:has-text("Authorize")').click();
+      |                                                        ^ Error: locator.click: Test timeout of 30000ms exceeded.
+  185 |     await page.locator('[placeholder*="Bearer token"]').fill(authToken);
+  186 |     await page.locator('button:has-text("Authorize")').click();
+  187 |     await page.locator('button:has-text("Close")').click();
+  188 |     
+  189 |     // Find GET /api/projects/{id}
+  190 |     await page.locator('text=GET /api/projects/{id}').click();
+  191 |     await page.locator('text=Try it out').first().click();
+  192 |     
+  193 |     // Fill in a non-existent ID
+  194 |     await page.locator('[placeholder*="id"]').fill('99999');
+  195 |     
+  196 |     // Execute
+  197 |     await page.locator('button:has-text("Execute")').click();
+  198 |     
+  199 |     await page.waitForTimeout(1000);
+  200 |     
+  201 |     // Verify 404 Not Found
+  202 |     const responseStatus = page.locator('text=/^404$/');
+  203 |     await expect(responseStatus).toBeVisible();
+  204 |     
+  205 |     const responseBody = page.locator('.responses-inner pre').first();
+  206 |     const responseText = await responseBody.textContent();
+  207 |     
+  208 |     expect(responseText).toContain('Resource not found');
+  209 |     console.log('✓ Non-existent resource returns 404');
+  210 |   });
+  211 | });
+  212 | 
+```

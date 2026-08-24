@@ -10,30 +10,33 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use App\Traits\ApiResponse;
 use App\Http\Resources\UserResource;
+use OpenApi\Attributes as OA;
 
 class AuthController extends Controller
 {
     use ApiResponse;
 
-    /**
-     * @OA\Post(
-     *     path="/api/register",
-     *     summary="Register a new user",
-     *     tags={"Auth"},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"name","email","password","password_confirmation"},
-     *             @OA\Property(property="name", type="string"),
-     *             @OA\Property(property="email", type="string", format="email"),
-     *             @OA\Property(property="password", type="string", format="password"),
-     *             @OA\Property(property="password_confirmation", type="string", format="password")
-     *         )
-     *     ),
-     *     @OA\Response(response=201, description="User registered", @OA\JsonContent(ref="#/components/schemas/UserResource")),
-     *     @OA\Response(response=422, description="Validation failed", @OA\JsonContent(ref="#/components/schemas/ErrorResponse"))
-     * )
-     */
+    #[OA\Post(
+        path: "/api/register",
+        summary: "Register a new user",
+        tags: ["Auth"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["name", "email", "password", "password_confirmation"],
+                properties: [
+                    new OA\Property(property: "name", type: "string", example: "John Doe"),
+                    new OA\Property(property: "email", type: "string", format: "email", example: "john@example.com"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "password123"),
+                    new OA\Property(property: "password_confirmation", type: "string", format: "password", example: "password123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: "User registered", content: new OA\JsonContent(ref: "#/components/schemas/UserResource")),
+            new OA\Response(response: 422, description: "Validation failed", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
+        ]
+    )]
     public function register(RegisterRequest $request)
     {
         $user = User::create([
@@ -50,23 +53,25 @@ class AuthController extends Controller
         ], 'User registered successfully', 201);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/login",
-     *     summary="Login user",
-     *     tags={"Auth"},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(
-     *             required={"email","password"},
-     *             @OA\Property(property="email", type="string", format="email"),
-     *             @OA\Property(property="password", type="string", format="password")
-     *         )
-     *     ),
-     *     @OA\Response(response=200, description="Login successful"),
-     *     @OA\Response(response=401, description="Unauthorized", @OA\JsonContent(ref="#/components/schemas/ErrorResponse"))
-     * )
-     */
+    #[OA\Post(
+        path: "/api/login",
+        summary: "Login user",
+        tags: ["Auth"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ["email", "password"],
+                properties: [
+                    new OA\Property(property: "email", type: "string", format: "email", example: "john@example.com"),
+                    new OA\Property(property: "password", type: "string", format: "password", example: "password123")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Login successful"),
+            new OA\Response(response: 401, description: "Unauthorized", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
+        ]
+    )]
     public function login(LoginRequest $request)
     {
         $user = User::where('email', $request->email)->first();
@@ -75,8 +80,6 @@ class AuthController extends Controller
             return $this->error('Invalid credentials', 401);
         }
 
-        // Revoke old tokens for this device/user, or just issue a new one. 
-        // Opting to revoke all tokens to ensure single session, as requested to document.
         $user->tokens()->delete();
         
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -87,16 +90,16 @@ class AuthController extends Controller
         ], 'Logged in successfully', 200);
     }
 
-    /**
-     * @OA\Post(
-     *     path="/api/logout",
-     *     summary="Logout user",
-     *     tags={"Auth"},
-     *     security={{"sanctum":{}}},
-     *     @OA\Response(response=200, description="Logged out"),
-     *     @OA\Response(response=401, description="Unauthorized", @OA\JsonContent(ref="#/components/schemas/ErrorResponse"))
-     * )
-     */
+    #[OA\Post(
+        path: "/api/logout",
+        summary: "Logout user",
+        tags: ["Auth"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Logged out"),
+            new OA\Response(response: 401, description: "Unauthorized", content: new OA\JsonContent(ref: "#/components/schemas/ErrorResponse"))
+        ]
+    )]
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

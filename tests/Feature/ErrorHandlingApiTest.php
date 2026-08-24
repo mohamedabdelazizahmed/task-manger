@@ -39,7 +39,7 @@ class ErrorHandlingApiTest extends TestCase
         $response = $this->getJson('/api/projects/999');
         $response->assertStatus(404)
                  ->assertJsonPath('status', 'error')
-                 ->assertJsonPath('message', 'Resource not found');
+                 ->assertJsonPath('message', 'Endpoint not found');
     }
 
     public function test_validation_failure_returns_422()

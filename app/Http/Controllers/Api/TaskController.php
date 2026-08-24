@@ -164,3 +164,4 @@ class TaskController extends Controller
 
         return $this->success(null, 'Task deleted successfully');
     }
+}
