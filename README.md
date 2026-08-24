@@ -56,3 +56,26 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Docker / Sail Setup
+
+This project uses [Laravel Sail](https://laravel.com/docs/11/sail), a light-weight command-line interface for interacting with Laravel's default Docker development environment. Docker and Docker Compose are required.
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url> task-manager
+   cd task-manager
+   ```
+
+2. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Start Sail and run migrations:
+   ```bash
+   ./vendor/bin/sail up -d
+   ./vendor/bin/sail artisan migrate --seed
+   ```
